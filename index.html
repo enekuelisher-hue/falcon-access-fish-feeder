@@ -1,0 +1,194 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--g50:#f0faf0;--g100:#d4f0d4;--g200:#a8e0a8;--g400:#2e9e2e;--g600:#1e7a1e;--g800:#145214;--g900:#0a300a;
+}
+.wrap{max-width:680px;padding:0}
+.brand-header{background:#1e7a1e;border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:14px}
+.brand-logo{width:48px;height:48px;border-radius:var(--border-radius-md);background:#145214;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-logo i{font-size:24px;color:#a8e0a8}
+.brand-name{color:#fff;font-size:18px;font-weight:500;line-height:1.2}
+.brand-tag{color:#a8e0a8;font-size:12px;margin-top:3px;letter-spacing:.03em}
+.divider{width:1px;height:36px;background:#2e9e2e;margin:0 4px}
+.brand-module{color:#d4f0d4;font-size:13px}
+.card{background:var(--color-background-primary);border:0.5px solid #a8e0a8;border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:12px;font-weight:500;color:#1e7a1e;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:14px}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:5px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select,input[type=text],input[type=number],input[type=date]{width:100%;border-color:#a8e0a8}
+select:focus,input:focus{outline:none;box-shadow:0 0 0 2px #2e9e2e40;border-color:#1e7a1e}
+.unit-row{display:flex;gap:8px;align-items:center}
+.unit-row input{flex:1}
+.unit-row select{width:90px}
+.add-btn{width:100%;margin-top:.5rem;padding:11px;background:#1e7a1e;border:none;border-radius:var(--border-radius-md);color:#fff;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.add-btn:hover{background:#145214}
+.add-btn:active{transform:scale(.98)}
+.add-btn i{font-size:16px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.metric{border-radius:var(--border-radius-md);padding:.9rem 1rem}
+.metric.main{background:#1e7a1e}
+.metric.main .metric-label{color:#a8e0a8;font-size:12px;margin-bottom:4px}
+.metric.main .metric-value{color:#fff;font-size:22px;font-weight:500}
+.metric.main .metric-sub{color:#a8e0a8;font-size:11px;margin-top:2px}
+.metric.light{background:#f0faf0;border:0.5px solid #a8e0a8}
+.metric.light .metric-label{color:#1e7a1e;font-size:12px;margin-bottom:4px}
+.metric.light .metric-value{color:#145214;font-size:22px;font-weight:500}
+.metric.light .metric-sub{color:#2e9e2e;font-size:11px;margin-top:2px}
+.log-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.log-table th{font-weight:500;color:#1e7a1e;text-align:left;padding:6px 8px;border-bottom:0.5px solid #a8e0a8;font-size:12px}
+.log-table td{padding:8px;border-bottom:0.5px solid #d4f0d4;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log-table tr:last-child td{border-bottom:none}
+.log-table col.c1{width:90px}.log-table col.c2{width:auto}.log-table col.c3{width:80px}.log-table col.c4{width:70px}.log-table col.c5{width:36px}
+.del-btn{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);padding:2px 4px;border-radius:4px;font-size:14px;transition:color .15s}
+.del-btn:hover{color:#A32D2D}
+.type-tag{font-size:11px;font-weight:500;padding:2px 7px;border-radius:10px;background:#d4f0d4;color:#145214;display:inline-block}
+.today-tag{font-size:11px;padding:2px 7px;border-radius:10px;background:#1e7a1e;color:#fff;margin-left:4px;display:inline-block}
+.pond-tag{font-size:11px;color:#2e9e2e}
+.empty{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:13px}
+.empty i{display:block;font-size:32px;margin-bottom:.5rem;color:#a8e0a8}
+.footer{text-align:center;font-size:11px;color:#2e9e2e;margin-top:.5rem;padding-bottom:.5rem}
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">Falcon Agri Innovation — fish feed tracker, log daily feed amounts and view automatic totals</h2>
+
+  <div class="brand-header">
+    <div class="brand-logo" aria-hidden="true"><i class="ti ti-feather"></i></div>
+    <div>
+      <div class="brand-name">Falcon Agri Innovation</div>
+      <div class="brand-tag">Fish Feed Management System</div>
+    </div>
+    <div class="divider"></div>
+    <div class="brand-module"><i class="ti ti-fish" style="font-size:13px;vertical-align:-1px;margin-right:4px" aria-hidden="true"></i>Aquaculture Module</div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="metric main">
+      <p class="metric-label">Total feed given</p>
+      <p class="metric-value" id="s-total">0</p>
+      <p class="metric-sub" id="s-total-unit">kg all time</p>
+    </div>
+    <div class="metric light">
+      <p class="metric-label">Today's total</p>
+      <p class="metric-value" id="s-today">0</p>
+      <p class="metric-sub">kg today</p>
+    </div>
+    <div class="metric light">
+      <p class="metric-label">Sessions logged</p>
+      <p class="metric-value" id="s-count">0</p>
+      <p class="metric-sub">feeding records</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title"><i class="ti ti-plus-circle" aria-hidden="true"></i>Record a feeding</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="feed-date">Date</label>
+        <input type="date" id="feed-date">
+      </div>
+      <div class="field">
+        <label for="feed-type">Feed type</label>
+        <select id="feed-type">
+          <option value="Pellets">Pellets</option>
+          <option value="Flakes">Flakes</option>
+          <option value="Live feed">Live feed</option>
+          <option value="Grain mix">Grain mix</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="feed-amount">Amount given</label>
+      <div class="unit-row">
+        <input type="number" id="feed-amount" placeholder="e.g. 2.5" min="0" step="0.1">
+        <select id="feed-unit">
+          <option value="kg">kg</option>
+          <option value="g">g</option>
+          <option value="lbs">lbs</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="feed-pond">Pond / Tank (optional)</label>
+      <input type="text" id="feed-pond" placeholder="e.g. Pond A, Tank 2">
+    </div>
+    <button class="add-btn" onclick="addEntry()">
+      <i class="ti ti-plus" aria-hidden="true"></i> Add feeding record
+    </button>
+  </div>
+
+  <div class="card">
+    <p class="card-title"><i class="ti ti-list" aria-hidden="true"></i>Feeding log</p>
+    <div id="log-wrap">
+      <div class="empty"><i class="ti ti-fish" aria-hidden="true"></i>No entries yet — record your first feeding above</div>
+    </div>
+  </div>
+
+  <p class="footer">Falcon Agri Innovation &mdash; Aquaculture Feed Tracker &middot; Auto-calculates totals</p>
+</div>
+
+<script>
+const entries=[];
+const todayStr=new Date().toISOString().split('T')[0];
+document.getElementById('feed-date').value=todayStr;
+
+function toKg(v,u){if(u==='g')return v/1000;if(u==='lbs')return v*0.4536;return v;}
+function fmt(n){return n<0.01?n.toFixed(3):n<10?n.toFixed(2):n.toFixed(1);}
+
+function addEntry(){
+  const date=document.getElementById('feed-date').value;
+  const type=document.getElementById('feed-type').value;
+  const amt=parseFloat(document.getElementById('feed-amount').value);
+  const unit=document.getElementById('feed-unit').value;
+  const pond=document.getElementById('feed-pond').value.trim();
+  const amtEl=document.getElementById('feed-amount');
+  if(!date||isNaN(amt)||amt<=0){
+    amtEl.style.borderColor='#E24B4A';
+    amtEl.style.boxShadow='0 0 0 2px #E24B4A40';
+    setTimeout(()=>{amtEl.style.borderColor='#a8e0a8';amtEl.style.boxShadow='';},1500);
+    return;
+  }
+  entries.unshift({id:Date.now(),date,type,amount:amt,unit,pond,kg:toKg(amt,unit)});
+  amtEl.value='';
+  render();
+}
+
+function removeEntry(id){
+  const i=entries.findIndex(e=>e.id===id);
+  if(i>-1)entries.splice(i,1);
+  render();
+}
+
+function render(){
+  const totalKg=entries.reduce((a,e)=>a+e.kg,0);
+  const todayKg=entries.filter(e=>e.date===todayStr).reduce((a,e)=>a+e.kg,0);
+  document.getElementById('s-total').textContent=fmt(totalKg);
+  document.getElementById('s-today').textContent=fmt(todayKg);
+  document.getElementById('s-count').textContent=entries.length;
+
+  const wrap=document.getElementById('log-wrap');
+  if(!entries.length){
+    wrap.innerHTML='<div class="empty"><i class="ti ti-fish" aria-hidden="true"></i>No entries yet — record your first feeding above</div>';
+    return;
+  }
+  const rows=entries.map(e=>{
+    const todayBadge=e.date===todayStr?'<span class="today-tag">Today</span>':'';
+    const pondLine=e.pond?`<div class="pond-tag"><i class="ti ti-map-pin" style="font-size:11px;vertical-align:-1px" aria-hidden="true"></i> ${e.pond}</div>`:'';
+    return `<tr>
+      <td>${e.date}${todayBadge}</td>
+      <td><span class="type-tag">${e.type}</span>${pondLine}</td>
+      <td style="font-weight:500">${e.amount} ${e.unit}</td>
+      <td>${fmt(e.kg)} kg</td>
+      <td><button class="del-btn" onclick="removeEntry(${e.id})" aria-label="Remove entry"><i class="ti ti-trash"></i></button></td>
+    </tr>`;
+  }).join('');
+  wrap.innerHTML=`<table class="log-table"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+    <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>In kg</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+</script>
